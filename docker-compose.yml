@@ -1,0 +1,24 @@
+services:
+  doclibrary:
+    image: ghcr.io/maddempsey/doc-library:latest
+    # To build from this folder instead of pulling the image, replace the line above with:
+    # build: .
+    container_name: doclibrary
+    ports:
+      - "8090:8080"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - MAX_UPLOAD_MB=${MAX_UPLOAD_MB:-200}
+      - TRASH_RETENTION_DAYS=${TRASH_RETENTION_DAYS:-30}
+      # Login: put APP_USERNAME and APP_PASSWORD in a .env file (see .env.example).
+      # If both are blank there is NO login: only do that on a trusted home network.
+      - APP_USERNAME=${APP_USERNAME:-}
+      - APP_PASSWORD=${APP_PASSWORD:-}
+      - SESSION_COOKIE_SECURE=${SESSION_COOKIE_SECURE:-false}
+      - TRUSTED_PROXIES=${TRUSTED_PROXIES:-0}
+    volumes:
+      # Your library (documents, previews and the database) is kept here, outside the container.
+      - ./data:/data/documents
+    restart: unless-stopped

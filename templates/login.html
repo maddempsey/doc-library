@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · Document Library</title>
+<style>
+  :root { color-scheme: dark; --ink:#e7eaf3; --muted:#8a93a8; --line:rgba(255,255,255,.10); --accent:#7c9cff; --accent2:#a78bfa; --danger:#ff6b81; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:#080b14; }
+  body::before { content:""; position:fixed; inset:-20%; z-index:-1; filter:blur(50px);
+    background: radial-gradient(40% 35% at 20% 25%, rgba(99,102,241,.38), transparent 70%),
+                radial-gradient(35% 30% at 80% 20%, rgba(20,184,166,.22), transparent 70%),
+                radial-gradient(45% 40% at 65% 85%, rgba(168,85,247,.28), transparent 70%); }
+  form { width:min(360px,92vw); padding:32px 28px; border-radius:20px; background:rgba(255,255,255,.06); border:1px solid var(--line);
+    backdrop-filter:blur(24px) saturate(150%); -webkit-backdrop-filter:blur(24px) saturate(150%); box-shadow:0 20px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.07); }
+  .logo { width:44px; height:44px; border-radius:12px; display:grid; place-items:center; margin:0 auto 14px; background:linear-gradient(135deg,var(--accent),var(--accent2)); box-shadow:0 8px 24px rgba(124,156,255,.35); }
+  h1 { margin:0 0 22px; text-align:center; font-size:19px; font-weight:600; }
+  label { display:block; font-size:12px; color:var(--muted); margin:14px 0 6px; }
+  input[type=text], input[type=password] { width:100%; padding:11px 13px; border-radius:11px; border:1px solid var(--line); background:rgba(0,0,0,.28); color:var(--ink); font:inherit; outline:none; transition:.15s; }
+  input:focus { border-color:rgba(124,156,255,.65); box-shadow:0 0 0 3px rgba(124,156,255,.15); }
+  .remember { display:flex; align-items:center; gap:8px; margin:16px 0 4px; font-size:13px; color:var(--muted); }
+  .remember input { accent-color:var(--accent); }
+  button { width:100%; margin-top:18px; padding:11px; border:none; border-radius:11px; font:inherit; font-weight:600; color:#fff; cursor:pointer; background:linear-gradient(135deg,var(--accent),var(--accent2)); box-shadow:0 8px 24px rgba(124,156,255,.3); }
+  button:hover { filter:brightness(1.08); }
+  .error { margin-top:4px; padding:9px 12px; border-radius:10px; background:rgba(255,107,129,.12); border:1px solid rgba(255,107,129,.35); color:#ffc2cc; font-size:13px; }
+</style>
+</head>
+<body>
+  <form method="post">
+    <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></div>
+    <h1>Document Library</h1>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <label for="u">Username</label>
+    <input id="u" name="username" type="text" autocomplete="username" autofocus required>
+    <label for="p">Password</label>
+    <input id="p" name="password" type="password" autocomplete="current-password" required>
+    <label class="remember"><input type="checkbox" name="remember" checked> Keep me signed in</label>
+    <button type="submit">Sign in</button>
+  </form>
+</body>
+</html>
