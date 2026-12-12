@@ -13,7 +13,7 @@ import threading
 import uuid
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from functools import wraps
 
 from flask import (Flask, g, jsonify, redirect, render_template, request,
@@ -123,8 +123,13 @@ def _close_db(_exc):
         conn.close()
 
 
+def utcnow():
+    """Current time in UTC, without a zone marker (the page marks it as UTC when showing it)."""
+    return datetime.now(timezone.utc).replace(tzinfo=None)
+
+
 def now():
-    return datetime.now().isoformat(timespec="seconds")
+    return utcnow().isoformat(timespec="seconds")
 
 
 def reindex(conn, doc_id):
@@ -374,7 +379,7 @@ def startup():
                 import_file(conn, os.path.join(p, n), clean(n[:-4]) or "document", fid, n, move=True)
     # Empty trash older than the retention period
     if TRASH_DAYS > 0:
-        cutoff = (datetime.now() - timedelta(days=TRASH_DAYS)).isoformat(timespec="seconds")
+        cutoff = (utcnow() - timedelta(days=TRASH_DAYS)).isoformat(timespec="seconds")
         old = [r["id"] for r in conn.execute("SELECT id FROM documents WHERE deleted IS NOT NULL AND deleted < ?", (cutoff,))]
         purge(conn, old)
     conn.commit()

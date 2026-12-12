@@ -359,6 +359,8 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const fmtSize = b => b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(0) + ' KB' : b < 1073741824 ? (b / 1048576).toFixed(1) + ' MB' : (b / 1073741824).toFixed(2) + ' GB';
 function fmtDate(iso, long) {
   if (!iso) return '';
+  // The server stores times in UTC without a zone marker; mark them as UTC so they show in local time.
+  if (!/(Z|[+-]\d\d:?\d\d)$/.test(iso)) iso += 'Z';
   const d = new Date(iso), n = new Date();
   if (long) return d.toLocaleString(undefined, {dateStyle: 'medium', timeStyle: 'short'});
   const days = Math.floor((new Date(n.toDateString()) - new Date(d.toDateString())) / 864e5);
